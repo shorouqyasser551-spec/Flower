@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Math Learning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="header">
+    <h1>🧠 Smart Math Learning</h1>
+    <p>تعلّم كيف تحوّل المسألة الكلامية إلى معادلة</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ========== الشاشة 1: الصفحة الرئيسية ========== -->
+    <section class="screen" id="home-screen">
+
+      <div class="home-grid">
+        <button class="home-card card-learning" data-screen="learning-screen" data-mode="learning">
+          <span class="icon">🎓</span>
+          <span class="title">Learning Mode</span>
+          <span class="sub">تعلّم وتدرّب</span>
+        </button>
+
+        <button class="home-card card-smart" data-screen="learning-screen" data-mode="smart">
+          <span class="icon">⚡</span>
+          <span class="title">Smart Mode</span>
+          <span class="sub">حوّل المسألة</span>
+        </button>
+
+        <button class="home-card card-dictionary" data-screen="dictionary-screen">
+          <span class="icon">📖</span>
+          <span class="title">Math Dictionary</span>
+          <span class="sub">القاموس الرياضي</span>
+        </button>
+
+        <button class="home-card card-challenge" data-screen="challenge-screen">
+          <span class="icon">🏆</span>
+          <span class="title">Challenge</span>
+          <span class="sub">اختبر مستواك</span>
+        </button>
+      </div>
+
+      <div class="card home-list">
+        <button class="home-row" data-screen="progress-screen">
+          <span>📊 My Progress</span>
+          <span>←</span>
+        </button>
+        <button class="home-row" data-screen="scan-screen">
+          <span>📷 Scan &amp; Solve</span>
+          <span>←</span>
+        </button>
+        <button class="home-row" disabled>
+          <span>👩‍🏫 Teacher Mode</span>
+          <span class="badge">قريبًا</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ========== الشاشة 2: Learning / Smart ========== -->
+    <section class="screen hidden" id="learning-screen">
+
+      <button class="back-btn" data-screen="home-screen">→ الرئيسية</button>
+
+      <!-- بطاقة المسألة -->
+      <section class="card" id="problem-card">
+        <h2>📖 المسألة</h2>
+        <p id="problem-text">سيظهر نص المسألة هنا...</p>
+
+        <div class="problem-nav">
+          <button class="nav-btn" id="prev-problem">→ السابقة</button>
+          <span class="problem-counter" id="problem-counter"></span>
+          <button class="nav-btn" id="next-problem">التالية ←</button>
+        </div>
+      </section>
+
+      <!-- بطاقة اختيار الوضع -->
+      <section class="card" id="mode-card">
+        <h2>اختر طريقة التعلّم</h2>
+        <div class="mode-buttons">
+          <button class="btn btn-primary" id="smart-btn">⚡ Smart Mode</button>
+          <button class="btn btn-secondary" id="learning-btn">✏️ Learning Mode</button>
+        </div>
+      </section>
+
+      <!-- بطاقة الخطوات -->
+      <section class="card hidden" id="steps-card">
+        <h2>الخطوات</h2>
+        <div id="steps-area"></div>
+      </section>
+
+    </section>
+
+    <!-- ========== الشاشة 3: Challenge ========== -->
+    <section class="screen hidden" id="challenge-screen">
+      <button class="back-btn" data-screen="home-screen">→ الرئيسية</button>
+      <div class="card">
+        <h2>🏆 Challenge</h2>
+        <div id="challenge-area"></div>
+      </div>
+    </section>
+
+    <!-- ========== الشاشة 4: القاموس ========== -->
+    <section class="screen hidden" id="dictionary-screen">
+      <button class="back-btn" data-screen="home-screen">→ الرئيسية</button>
+      <div class="card">
+        <h2>📖 Math Dictionary</h2>
+        <p class="dict-intro">ابحثي عن الكلمة اللي في المسألة وشوفي تدل على أنهي عملية.</p>
+        <input type="text" id="dictionary-search" class="search-input" placeholder="🔍 ابحثي عن كلمة (مثل: ضعف)">
+        <div class="op-filters" id="op-filters"></div>
+        <div id="dictionary-area"></div>
+      </div>
+    </section>
+
+    <!-- ========== الشاشة 5: التقدّم ========== -->
+    <section class="screen hidden" id="progress-screen">
+      <button class="back-btn" data-screen="home-screen">→ الرئيسية</button>
+      <div class="card">
+        <h2>📊 My Progress</h2>
+        <div id="progress-area"></div>
+      </div>
+    </section>
+
+    <!-- ========== الشاشة 6: Scan & Solve ========== -->
+    <section class="screen hidden" id="scan-screen">
+      <button class="back-btn" data-screen="home-screen">→ الرئيسية</button>
+
+      <div class="card">
+        <h2>📷 Scan &amp; Solve</h2>
+        <p class="dict-intro">اكتبي المسألة (الأرقام بالأرقام) وسأحوّلها لمعادلة وأحلّها خطوة بخطوة.</p>
+
+        <textarea id="scan-input" class="scan-input" rows="4" placeholder="مثال: اشترت سارة أقلامًا، سعر القلم 4 جنيهات، ودفعت 20 جنيهًا. كم قلمًا اشترت؟"></textarea>
+
+        <div class="scan-actions">
+          <button id="scan-solve-btn" class="btn btn-primary">✨ حلّ المسألة</button>
+          <button id="scan-clear-btn" class="btn btn-secondary">🧹 مسح</button>
+        </div>
+
+        <h3 class="progress-title">جرّبي مسألة جاهزة</h3>
+        <div class="example-chips" id="scan-examples"></div>
+      </div>
+
+      <div class="card hidden" id="scan-result-card">
+        <h2>📝 الحل</h2>
+        <div id="scan-result"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ملفات JavaScript (الترتيب مهم: script.js أولًا) -->
+  <script src="script.js"></script>
+  <script src="challenge.js"></script>
+  <script src="dictionary.js"></script>
+  <script src="progress.js"></script>
+  <script src="solver.js"></script>
+</body>
+</html>
